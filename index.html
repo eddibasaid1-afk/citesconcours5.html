@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل مواقع الكونكورات والهجرة</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{background:#f4f4f8;margin:0;padding:14px}
+h1{font-size:21px;text-align:center}
+.arrow{background:linear-gradient(90deg,#ff2d55,#ff6a3d);color:#fff;font-weight:bold;text-align:center;padding:13px;border-radius:999px;margin-bottom:14px;font-size:17px}
+.arrow .a{display:inline-block;font-size:24px;animation:jump .7s infinite}
+.arrow .b{display:inline-block}
+@keyframes jump{0%,100%{transform:translateY(6px)}50%{transform:translateY(-8px)}}
+#search{width:100%;padding:13px;font-size:16px;border:2px solid #ddd;border-radius:12px;margin-bottom:12px}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tab{padding:10px 13px;border:0;border-radius:999px;background:#e5e7eb;font-weight:bold}
+.tab.active{background:#5b3fd6;color:#fff}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.card p{margin:0 0 4px;font-weight:bold;font-size:17px}
+.card small{color:#666;display:block;margin-bottom:6px;line-height:1.6}
+.card em{color:#5b3fd6;font-style:normal;font-size:12px;display:block;margin-bottom:10px;direction:ltr;text-align:right;word-break:break-all}
+.btns{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.card a{text-align:center;background:#1d9e75;color:#fff;padding:11px;border-radius:9px;text-decoration:none;font-weight:bold}
+.copy{border:0;background:#facc15;border-radius:9px;font-weight:bold}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#16a34a;color:#fff;padding:12px 22px;border-radius:30px;font-weight:bold;display:none}
+</style>
+</head>
+<body>
+<h1>🇲🇦 دليل مواقع الكونكورات والهجرة ✈️</h1>
+<div class="arrow"><span class="a">⬆</span> <span class="b">انظر الرابط في الأعلى</span> <span class="a">⬆</span></div>
+<input id="search" placeholder="🔍 بحث عن موقع...">
+<div id="tabs"></div>
+<div id="list"></div>
+<div id="toast">✅ تنسخ الرابط</div>
+
+<script>
+var data=[
+{cat:"منصات وطنية",items:[
+["CursusSup","ENSA + ENSAM + ENCG + الطب والصيدلة","https://www.cursussup.gov.ma"],
+["emploi-public","جميع مباريات التوظيف العمومي","https://www.emploi-public.ma"],
+["وزارة التربية الوطنية","التوجيه والامتحانات","https://www.men.gov.ma"],
+["مسار Massar","خدمات التلميذ والنتائج","https://massar.men.gov.ma"],
+["ANAPEC","إنعاش التشغيل وعروض العمل","https://www.anapec.org"],
+["وزارة التعليم العالي","الجامعات والمنح","https://www.enssup.gov.ma"],
+["منحتي Minhaty","طلب المنحة الجامعية","https://www.minhaty.ma"],
+["ONOUSC","الأحياء الجامعية والمنح","https://www.onousc.ma"]]},
+
+{cat:"عسكرية وأمنية",items:[
+["القوات المسلحة الملكية","مباريات الجيش","https://recrutement.far.ma"],
+["الدرك الملكي","مباراة الدرك الملكي","https://recrutement.gr.ma"],
+["الأمن الوطني DGSN","مباريات الأمن الوطني","https://concours.dgsn.gov.ma"],
+["الوقاية المدنية","الموقع الرسمي","https://www.protectioncivile.ma"],
+["إدارة السجون DGAPR","مباريات السجون","https://www.dgapr.gov.ma"],
+["وزارة الداخلية","المباريات والجماعات","https://www.interieur.gov.ma"],
+["الجمارك ADII","مباريات الجمارك","https://www.douane.gov.ma"]]},
+
+{cat:"مدارس وكليات",items:[
+["ENA الهندسة المعمارية","مدارس الهندسة المعمارية","https://concoursena.ma"],
+["IAV الحسن الثاني","الزراعة والبيطرة","https://www.iav.ac.ma"],
+["INPT","البريد والمواصلات","https://www.inpt.ac.ma"],
+["EHTP","الأشغال العمومية","https://www.ehtp.ac.ma"],
+["ISIC","الإعلام والاتصال","https://www.isic.ac.ma"],
+["ENSIAS","المعلوميات","https://ensias.um5.ac.ma"],
+["INSEA","الإحصاء والاقتصاد","https://www.insea.ac.ma"],
+["EMI المحمدية","مدرسة المهندسين بالرباط","https://www.emi.ac.ma"],
+["ENFI الغابوي","المهندسين الغابويين بسلا","https://www.enfi.ac.ma"],
+["ISPM أكادير","الصيد البحري","https://www.ispm.ac.ma"],
+["OFPPT التكوين المهني","التسجيل في التكوين","https://www.ofppt.ma"]]},
+
+{cat:"الجامعات",items:[
+["جامعة محمد الخامس الرباط","UM5","https://www.um5.ac.ma"],
+["جامعة الحسن الثاني الدار البيضاء","UH2C","https://www.univh2c.ma"],
+["جامعة القاضي عياض مراكش","UCA","https://www.uca.ma"],
+["جامعة ابن زهر أكادير","UIZ","https://www.uiz.ac.ma"],
+["جامعة سيدي محمد بن عبد الله فاس","USMBA","https://www.usmba.ac.ma"],
+["جامعة محمد الأول وجدة","UMP","https://www.ump.ma"],
+["جامعة عبد المالك السعدي تطوان","UAE","https://www.uae.ma"],
+["جامعة ابن طفيل القنيطرة","UIT","https://www.uit.ac.ma"],
+["جامعة الحسن الأول سطات","UH1","https://www.uh1.ac.ma"],
+["جامعة شعيب الدكالي الجديدة","UCD","https://www.ucd.ac.ma"],
+["جامعة مولاي إسماعيل مكناس","UMI","https://www.umi.ac.ma"],
+["جامعة السلطان مولاي سليمان بني ملال","USMS","https://www.usms.ac.ma"]]},
+
+{cat:"توظيف ووزارات",items:[
+["OFPPT التوظيف","مباريات التكوين المهني","https://recrutement.ofppt.ma"],
+["ONCF","السكك الحديدية","https://www.oncf.ma"],
+["ONEE","الكهرباء والماء","https://www.onee.ma"],
+["بريد المغرب","الموقع الرسمي","https://www.poste.ma"],
+["وزارة العدل","كتابة الضبط","https://www.justice.gov.ma"],
+["وزارة المالية","المالية والضرائب","https://www.finances.gov.ma"],
+["وزارة الصحة التوظيف","مباريات الصحة","https://drh.sante.gov.ma"],
+["وزارة الصحة","الموقع الرسمي","https://www.sante.gov.ma"],
+["وزارة التجهيز والماء","المباريات والتجهيز","https://www.equipement.gov.ma"],
+["وزارة الفلاحة","الفلاحة والصيد البحري","https://www.agriculture.gov.ma"],
+["وزارة الصناعة والتجارة","الصناعة والتجارة","https://www.mcinet.gov.ma"],
+["وزارة الشغل","الشغل والإدماج","https://www.emploi.gov.ma"],
+["CNSS الضمان الاجتماعي","الضمان الاجتماعي","https://www.cnss.ma"],
+["CNOPS","التأمين الصحي للموظفين","https://www.cnops.org.ma"],
+["المندوبية السامية للتخطيط HCP","الإحصاء والمباريات","https://www.hcp.ma"],
+["بنك المغرب","التوظيف في البنك المركزي","https://www.bkam.ma"]]},
+
+{cat:"وكالات ومؤسسات",items:[
+["ANEF المياه والغابات","مباريات المياه والغابات","https://www.anef.gov.ma"],
+["ONDA المطارات","المكتب الوطني للمطارات","https://www.onda.ma"],
+["الخطوط الملكية RAM","التوظيف في لارام","https://www.royalairmaroc.com"],
+["ANP الموانئ","الوكالة الوطنية للموانئ","https://www.anp.org.ma"],
+["ADM الطرق السيارة","الطرق السيارة بالمغرب","https://www.adm.co.ma"],
+["MASEN الطاقة الشمسية","الطاقة المستدامة","https://www.masen.ma"],
+["ONHYM المعادن","المكتب الوطني للهيدروكاربورات","https://www.onhym.com"],
+["OCP الفوسفاط","مجموعة المكتب الشريف للفوسفاط","https://www.ocpgroup.ma"],
+["IAM اتصالات المغرب","اتصالات المغرب","https://www.iam.ma"]]},
+
+{cat:"ألمانيا",items:[
+["Make it in Germany","العمل والهجرة","https://www.make-it-in-germany.com"],
+["TLScontact","مواعيد التأشيرة","https://www.tlscontact.com"],
+["السفارة الألمانية بالرباط","التأشيرة والقنصلية","https://rabat.diplo.de"],
+["Goethe Institut","تعلم الألمانية","https://www.goethe.de"],
+["uni-assist","ملفات الجامعات","https://www.uni-assist.de"],
+["DAAD","المنح الدراسية","https://www.daad.de"],
+["Study in Germany","الدراسة في ألمانيا","https://www.study-in-germany.de"]]},
+
+{cat:"إسبانيا",items:[
+["BLS إسبانيا","مواعيد التأشيرة","https://blsspainmorocco.com"],
+["الخارجية الإسبانية","معلومات التأشيرة","https://www.exteriores.gob.es"],
+["UNED","التعليم عن بعد","https://www.uned.es"],
+["Study in Spain","الدراسة في إسبانيا","https://www.studyinspain.info"],
+["SEPE إسبانيا","التشغيل في إسبانيا","https://www.sepe.es"]]},
+
+{cat:"فرنسا",items:[
+["Campus France","الدراسة في فرنسا","https://www.campusfrance.org"],
+["France-Visas","التأشيرة الفرنسية","https://france-visas.gouv.fr"],
+["TLScontact فرنسا","مواعيد فرنسا","https://www.tlscontact.com"],
+["Parcoursup","التسجيل الجامعي بفرنسا","https://www.parcoursup.fr"]]},
+
+{cat:"رومانيا ودول أخرى",items:[
+["Romania e-Visa","التأشيرة الإلكترونية","https://eviza.mae.ro"],
+["IGI رومانيا","الإقامة","https://igi.mai.gov.ro"],
+["Study in Romania","الدراسة في رومانيا","https://www.studyinromania.gov.ro"],
+["Türkiye Burslari","المنح التركية","https://www.turkiyeburslari.gov.tr"],
+["Study in Canada","الدراسة في كندا","https://www.educanada.ca"],
+["IRCC كندا","الهجرة إلى كندا","https://www.canada.ca/en/immigration-refugees-citizenship.html"],
+["Universitaly إيطاليا","الجامعات الإيطالية","https://www.universitaly.it"],
+["Study in Belgium","الدراسة في بلجيكا","https://www.studyinbelgium.be"],
+["Study in Netherlands","الدراسة في هولندا","https://www.studyinnl.org"],
+["DV Lottery أمريكا","قرعة أمريكا الرسمية","https://dvprogram.state.gov"],
+["UK Visas بريطانيا","تأشيرة بريطانيا","https://www.gov.uk/browse/visas-immigration"]]}
+];
+
+var current=0,tabsEl=document.getElementById("tabs"),listEl=document.getElementById("list"),searchEl=document.getElementById("search");
+function cards(items){return items.map(function(x){
+ return '<div class="card"><p>'+x[0]+'</p><small>'+x[1]+'</small><em>'+x[2]+'</em>'
+ +'<div class="btns"><a href="'+x[2]+'" target="_blank" rel="noopener">🌐 فتح الموقع</a>'
+ +'<button class="copy" data-url="'+x[2]+'">📋 نسخ</button></div></div>';}).join("");}
+function show(){
+ var q=searchEl.value.trim().toLowerCase(),out="";
+ if(q){data.forEach(function(g){
+   var f=g.items.filter(function(x){return (x[0]+" "+x[1]+" "+g.cat).toLowerCase().indexOf(q)>-1;});
+   if(f.length)out+="<h3>"+g.cat+" ("+f.length+")</h3>"+cards(f);});
+  if(!out)out="<p style='text-align:center'>ما لقيت والو 😅</p>";
+ }else{out="<h3>"+data[current].cat+" ("+data[current].items.length+")</h3>"+cards(data[current].items);}
+ listEl.innerHTML=out;
+ var btns=tabsEl.getElementsByTagName("button");
+ for(var i=0;i<btns.length;i++)btns[i].className="tab"+(i===current?" active":"");
+ var copies=document.querySelectorAll(".copy");
+ for(var j=0;j<copies.length;j++){copies[j].onclick=function(){
+  var t=document.createElement("textarea");t.value=this.getAttribute("data-url");
+  document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();
+  var toast=document.getElementById("toast");toast.style.display="block";
+  setTimeout(function(){toast.style.display="none";},1400);};}
+}
+data.forEach(function(g,i){var b=document.createElement("button");b.className="tab";
+ b.textContent=g.cat+" "+g.items.length;
+ b.onclick=function(){current=i;searchEl.value="";show();};tabsEl.appendChild(b);});
+searchEl.addEventListener("input",show);show();
+</script>
+</body>
+</html>
